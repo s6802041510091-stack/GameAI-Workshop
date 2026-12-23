@@ -15,18 +15,20 @@ Supabase คือฐานข้อมูลออนไลน์ฟรีท�
 ## ขั้นที่ 1 สมัครและสร้างโปรเจกต์
 
 1. ไปที่ **supabase.com** กด **Start your project** แล้วลงชื่อเข้าใช้ด้วยบัญชี **GitHub** (บัญชีเดียวกับที่ใช้เก็บงานเกม)
-2. กด **New project**
+2. ถ้าเว็บให้สร้าง **Organization** (กลุ่มที่ใช้เก็บโปรเจกต์) ให้ตั้งชื่ออะไรก็ได้ เลือกประเภท **Personal** และแผน **Free** แล้วกดสร้าง
+3. กด **New project**
    - **Name:** `pc-shop-scores`
    - **Database Password:** กด **Generate a password** แล้วเก็บไว้ในที่ปลอดภัยของตัวเอง **ห้ามบอก AI และห้ามใส่ในไฟล์ใด ๆ** (เกมไม่ได้ใช้รหัสนี้)
    - **Region:** Southeast Asia (Singapore)
-   - **Plan:** Free
-3. กด **Create new project** แล้วรอ 1–2 นาทีจนหน้าโปรเจกต์ขึ้น
+   - **Plan:** Free (ถ้ามีให้เลือก)
+   - **Enable Data API:** ถ้ามีตัวเลือกนี้ ให้**เปิดไว้** เพราะเกมส่งคะแนนผ่านช่องทางนี้
+4. กด **Create new project** แล้วรอ 1–2 นาทีจนหน้าโปรเจกต์ขึ้น
 
 ## ขั้นที่ 2 คัดลอก 2 ค่า
 
-1. เมนูซ้าย กด **Project Settings** (รูปเฟือง)
-2. หน้า **Data API** คัดลอก **Project URL** เช่น `https://abcdxyz.supabase.co`
-3. หน้า **API Keys** คัดลอก **Publishable key** ที่ขึ้นต้น `sb_publishable_` (ถ้าโปรเจกต์แสดงแบบเก่า ใช้ **anon public** key)
+1. ในหน้าโปรเจกต์ กดปุ่ม **Connect** ด้านบน
+2. คัดลอก **Project URL** เช่น `https://abcdxyz.supabase.co` ถ้าหาไม่เจอ ให้ดูที่เมนูซ้าย **Integrations → Data API** (ถ้ามี `/rest/v1` ต่อท้าย ให้ลบส่วนนั้นออก)
+3. เมนูซ้าย กด **Settings** (รูปเฟือง) → **API Keys** แล้วคัดลอก **Publishable key** ที่ขึ้นต้น `sb_publishable_` (ถ้าโปรเจกต์แสดงแบบเก่า ใช้ **anon public** key)
 4. เปิด Notepad แล้วเขียน 2 บรรทัดนี้ โดยแทนค่าด้วยของตัวเอง เก็บไว้ใช้ในขั้น 7
 
 ```gdscript
@@ -34,7 +36,7 @@ const SUPABASE_URL := "https://abcdxyz.supabase.co"
 const SUPABASE_KEY := "sb_publishable_xxxxxxxx"
 ```
 
-**ตรวจก่อนเก็บ:** คีย์ต้องขึ้นต้น `sb_publishable_` เท่านั้น
+**ตรวจก่อนเก็บ:** คีย์ต้องขึ้นต้น `sb_publishable_` ยกเว้นโปรเจกต์แบบเก่าที่ใช้ **anon public** key ให้ดูชื่อคีย์ในหน้าเว็บว่าเป็น **anon public** ไม่ใช่ **service_role** (สองคีย์นี้หน้าตาคล้ายกัน)
 
 | คีย์ | ให้ Claude ได้ไหม | เพราะอะไร |
 |---|---|---|
